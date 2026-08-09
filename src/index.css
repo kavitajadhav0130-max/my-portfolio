@@ -1,0 +1,214 @@
+@import url("https://googleapis.com");
+
+:root {
+  --light-bg: #efebe4;
+  --dark-bg: #0a0a0a;
+  --gold-accent: #d4af37;
+  --gold-glow: rgba(212, 175, 55, 0.2);
+  --text-dark: #1a1a1a;
+  --text-light: #f5f5f5;
+  --text-muted: #888888;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--light-bg);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+section {
+  padding: 140px 8% 80px 8% !important;
+  width: 100%;
+}
+
+.light-theme {
+  background-color: var(--light-bg);
+  color: var(--text-dark);
+}
+
+.dark-theme {
+  background-color: var(--dark-bg);
+  color: var(--text-light);
+}
+
+.watermark-container {
+  position: relative;
+  width: 100%;
+}
+
+.watermark-text {
+  position: absolute;
+  top: 10px;
+  left: 4%;
+  font-size: 8rem;
+  font-weight: 900;
+  letter-spacing: 6px;
+  opacity: 0.04;
+  pointer-events: none;
+  text-transform: uppercase;
+}
+
+.dark-theme .watermark-text {
+  opacity: 0.08;
+  color: #fff;
+}
+
+@media (max-width: 1024px) {
+  .watermark-text {
+    font-size: 4rem;
+    top: 30px;
+  }
+  section {
+    padding: 100px 5% 60px 5% !important;
+  }
+}
+/* Dark semi-transparent layer covering the entire screen */
+.form-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* Layer sits on top of everything else */
+  backdrop-filter: blur(4px);
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+/* Central Popup Form Box */
+.popup-contact-form {
+  background-color: #ffffff;
+  padding: 32px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 360px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.popup-contact-form h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2b2b2b;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Close Button (X) at Top Right */
+.close-popup-btn {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #888888;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.close-popup-btn:hover {
+  color: #2b2b2b;
+}
+
+/* Individual Form Input Fields */
+.form-group {
+  width: 100%;
+}
+
+.popup-contact-form input,
+.popup-contact-form textarea {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  background-color: transparent;
+  border: 1px solid #c0c0c0;
+  border-radius: 6px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.popup-contact-form input:focus,
+.popup-contact-form textarea:focus {
+  border-color: #b5a48c;
+}
+
+/* Form Action Buttons */
+.submit-form-btn {
+  width: 100%;
+  height: 38px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  background-color: #2b2b2b;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.submit-form-btn:hover {
+  background-color: #b5a48c;
+}
+
+/* Entry Animations */
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalSlideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes timelineFloat {
+  0% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(-25px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulseNode {
+  0% {
+    box-shadow: 0 0 0 0 currentColor;
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
