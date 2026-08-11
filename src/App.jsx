@@ -1,125 +1,133 @@
+import React, { useEffect, useMemo, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  FaArrowDown,
+  FaArrowUp,
+  FaBriefcase,
+  FaCode,
+  FaCopy,
+  FaEnvelope,
+  FaExternalLinkAlt,
+  FaGithub,
+  FaGraduationCap,
+  FaLinkedin,
+  FaMoon,
+  FaTimes,
+  FaBars,
+  FaSun,
+} from "react-icons/fa";
 import kavitaImage from "./assets/kavita.jpg";
 import kavitaAboutMeImage from "./assets/kavita-aboutme-photo.jpg";
-import { motion } from "framer-motion";
-import React, { useState, useEffect } from "react";
-import {
-  FaInstagram,
-  FaWhatsapp,
-  FaGithub,
-  FaLinkedin,
-  FaEnvelope,
-  FaCode,
-  FaGraduationCap,
-  FaTrophy,
-  FaTimes,
-  FaExternalLinkAlt,
-} from "react-icons/fa";
-import "./App.css";
+import myCv from "./assets/Jadhav_CV_EN.pdf";
+import "./index.css";
 
-// 1. Language Content Dictionary Map
 const contentLibrary = {
   de: {
     navHome: "Startseite",
-    navAbout: "Über Mich",
+    navAbout: "Über mich",
     navProjects: "Projekte",
-    navExp: "Berufserfahrung",
+    navExp: "Erfahrung",
     navEdu: "Ausbildung",
-    navSuccess: "Erfolge",
     ctaContact: "Kontakt",
     heroHeading: "HALLO, ICH BIN KAVITA JADHAV",
     heroBio:
-      "Neugierig von Natur aus🔍, Entwickler nach Wahl💻. Ich baue Software🚀, löse Probleme🧩 und lerne jeden Tag etwas Neues📚",
-
-    aboutHeading: "Über Mich",
+      "Neugierig von Natur aus 🔍, Entwicklerin aus Leidenschaft 💻. Ich baue Software 🚀, löse Probleme 🧩 und lerne jeden Tag etwas Neues 📚.",
+    heroKicker: "FULL-STACK SOFTWARE DEVELOPER · COMPUTER SCIENCE",
+    viewProjects: "Projekte ansehen",
+    aboutHeading: "Über mich",
     aboutVision:
-      "🎓 Informatik-Masterstudent & 💻 Full-Stack Softwareentwicklerin",
+      "🎓 Masterstudentin Informatik & 💻 Full-Stack Softwareentwicklerin",
     aboutPara1:
-      "Hallo, ich bin Kavita Jadhav. Ich verbinde akademische Spitzenforschung in Deutschland mit praktischer Unternehmenserfahrung im Full-Stack-Engineering. Mit einer starken Basis aus meinem Informatikstudium und realer Erfahrung in der Entwicklung komplexer ERP-Systeme schließe ich die Lücke zwischen Theorie und produktionsreifer Software.",
+      "Ich verbinde meine akademische Ausbildung in Deutschland mit praktischer Erfahrung in der Entwicklung von Enterprise-Software. Besonders gerne übersetze ich komplexe Anforderungen in klare, wartbare und benutzerfreundliche Lösungen.",
     aboutPara2:
-      "Ich absolviere derzeit mein Masterstudium in Informatik. Meine Leidenschaft liegt darin, skalierbare Backend-Architekturen zu entwerfen, performante Benutzeroberflächen zu bauen und Datenstrukturen zu optimieren, um reale geschäftliche Herausforderungen zu lösen.",
-    skillsHeader: " Mein Fähigkeiten-Arsenal",
-
+      "Mein Fokus liegt auf modularen Frontends, zuverlässigen APIs, Datenbanken und modernen Webtechnologien. Dabei lerne ich kontinuierlich weiter und arbeite gerne an Projekten, bei denen Technik einen echten praktischen Nutzen schafft.",
+    skillsHeader: "Mein Fähigkeiten-Arsenal",
     projectsTitle: "Ausgewählte Projekte",
     expWatermark: "ERFAHRUNG",
     eduWatermark: "BILDUNGSWEG",
-    achWatermark: "ERFOLGE",
-    contactHeading: "GET IN TOUCH",
-    modalHeading: "Kontaktieren Sie mich",
+    projectAll: "Alle",
+    projectFrontend: "Frontend",
+    projectBackend: "Backend",
+    projectDatabase: "Datenbank",
+    details: "Details",
+    experienceMore: "Erfahrung & Wirkung",
+    educationMore: "Mein Bildungsweg",
+    contactHeading: "LET'S BUILD SOMETHING",
+    modalHeading: "Kontakt aufnehmen",
     formName: "Ihr Name",
     formEmail: "Ihre E-Mail",
     formMsg: "Ihre Nachricht...",
-    formSend: "Nachricht Senden",
+    formSend: "Nachricht senden",
+    copyEmail: "E-Mail kopieren",
+    copied: "Kopiert!",
+    backTop: "Nach oben",
+    available: "Offen für Werkstudenten- & Software-Positionen",
+    themeLight: "Light Mode",
+    themeDark: "Dark Mode",
   },
   en: {
     navHome: "Home",
-    navAbout: "About Me",
+    navAbout: "About",
     navProjects: "Projects",
     navExp: "Experience",
     navEdu: "Education",
-    navSuccess: "Achievements",
     ctaContact: "Contact",
     heroHeading: "HELLO, I AM KAVITA JADHAV",
     heroBio:
-      "Curious by nature🔍, developer by choice💻. I build software🚀, solve problems🧩, and keep learning something new every day📚.",
-    aboutHeading: "About Me",
+      "Curious by nature 🔍, developer by choice 💻. I build software 🚀, solve problems 🧩, and keep learning something new every day 📚.",
+    heroKicker: "FULL-STACK SOFTWARE DEVELOPER · COMPUTER SCIENCE",
+    viewProjects: "View projects",
     aboutHeading: "About Me",
     aboutVision:
       "🎓 Computer Science Master's Student & 💻 Full-Stack Software Developer",
     aboutPara1:
-      "Good day! I am Kavita Jadhav. I bridge the gap between advanced academic research in Germany and professional full-stack enterprise engineering. Combining a strong foundational background in Computer Science with real-world experience building complex ERP platforms, I specialize in turning complex logical requirements into production-ready software systems.",
+      "I combine my academic background in Germany with hands-on experience building enterprise software. I enjoy turning complex requirements into clean, maintainable and user-friendly solutions.",
     aboutPara2:
-      "Currently navigating my Master's track in computer science, my engineering focus centers on architecting clean, modular frontend structures, streamlining backend APIs, and tuning database performance to deliver impactful solutions.",
-    skillsHeader: " My Arsenal of Skills",
-
+      "My focus is on modular frontends, reliable APIs, databases and modern web technologies. I continuously learn, experiment and enjoy projects where technology creates practical value.",
+    skillsHeader: "My Arsenal of Skills",
     projectsTitle: "Featured Projects",
     expWatermark: "EXPERIENCE",
     eduWatermark: "EDUCATION",
-    achWatermark: "ACHIEVEMENTS",
-    contactHeading: "GET IN TOUCH",
+    projectAll: "All",
+    projectFrontend: "Frontend",
+    projectBackend: "Backend",
+    projectDatabase: "Database",
+    details: "Details",
+    experienceMore: "Experience & impact",
+    educationMore: "My education journey",
+    contactHeading: "LET'S BUILD SOMETHING",
     modalHeading: "Get In Touch",
     formName: "Your Name",
     formEmail: "Your Email",
     formMsg: "Your Message...",
     formSend: "Send Message",
+    copyEmail: "Copy email",
+    copied: "Copied!",
+    backTop: "Back to top",
+    available: "Open to working-student & software opportunities",
+    themeLight: "Light Mode",
+    themeDark: "Dark Mode",
   },
 };
 
 const technicalSkills = [
-  "Java",
-  "Python",
-  "JavaScript",
-  "PHP",
-  "C#",
-  "C++",
-  "SQL",
-  "React.js",
-  "HTML5",
-  "CSS3",
-  "Web Development",
-  "WordPress (CMS)",
-  "Node.js",
-  "Express.js",
-  "RESTful APIs",
-  "Postman",
-  "Render",
-  "JSON",
-  "XML",
-  "MySQL",
-  "DBeaver",
-  "Git",
-  "GitLab",
-  "ERP Architecture",
-  "Tableau",
-  "Power BI",
-  "AWS Cloud",
-  "Microsoft Azure",
+  "Java", "Python", "JavaScript", "PHP", "C#", "C++", "SQL", "React.js",
+  "HTML5", "CSS3", "Node.js", "Express.js", "RESTful APIs", "Postman",
+  "Render", "JSON", "XML", "MySQL", "DBeaver", "Git", "GitLab",
+  "ERP Architecture", "Tableau", "Power BI", "AWS Cloud", "Microsoft Azure",
 ];
+
+const skillGroups = {
+  Frontend: ["React.js", "JavaScript", "HTML5", "CSS3", "Web Development"],
+  Backend: ["Node.js", "Express.js", "Java", "Python", "PHP", "RESTful APIs", "C#", "C++"],
+  Data: ["SQL", "MySQL", "DBeaver", "JSON", "XML", "Tableau", "Power BI"],
+  Cloud: ["AWS Cloud", "Microsoft Azure", "Render", "Git", "GitLab", "Postman"],
+};
 
 const educationEntries = [
   {
     institution: "Technische Hochschule Bingen, Germany",
-    universityUrl:
-      "https://www.th-bingen.de/en/studium/master/computer-science",
+    universityUrl: "https://www.th-bingen.de/en/studium/master/computer-science",
     degree: "M.Sc. in Computer Science",
     duration: "Oct 2026 - Present",
     status: "In Progress (Expected Coursework)",
@@ -151,509 +159,431 @@ const educationEntries = [
     accentClass: "gold-edge",
     isNew: false,
     logoText: "MET",
+    details: "Master's-level Computer Application education in Pune, India.",
   },
   {
-    institution:
-      "Ashoka Center for Business and Computer Studies, Pune University",
-    universityUrl:
-      "https://acbcs.edu.in/pages/courses-b.sc-computer-science-course",
+    institution: "Ashoka Center for Business and Computer Studies, Pune University",
+    universityUrl: "https://acbcs.edu.in/pages/courses-b.sc-computer-science-course",
     degree: "Bachelor in Computer Science",
     duration: "July 2017 - May 2020",
     status: "Completed Track",
     accentClass: "gold-edge",
     isNew: false,
     logoText: "ACB",
+    details: "Bachelor's-level Computer Science education in Pune, India.",
+  },
+];
+
+const projects = [
+  {
+    title: "Enterprise ERP Management Platform",
+    category: "Frontend",
+    tags: ["React.js", "TypeScript", "Node.js", "RESTful APIs"],
+    desc:
+      "Architected modular enterprise ERP components and interactive dashboards for real-time industrial tracking. Integrated backend systems and used Postman for API testing and endpoint validation.",
+    number: "01",
+    accent: "cyan",
+  },
+  {
+    title: "Metro Transit & Ticket Management System",
+    category: "Backend",
+    tags: ["Java", "SQL", "Relational Databases", "OOP"],
+    desc:
+      "Engineered a secure ticket-booking desktop application using Core Java with transaction validation. Designed optimized relational schemas and structured SQL queries for data integrity.",
+    number: "02",
+    accent: "gold",
+  },
+  {
+    title: "Digital Beauty Parlour Platform",
+    category: "Database",
+    tags: ["PHP", "MySQL", "Web Development", "Render Hosting"],
+    desc:
+      "Built a responsive appointment-booking web ecosystem with scheduling conflict detection, secure MySQL schemas and end-to-end cloud deployment on Render.",
+    number: "03",
+    accent: "violet",
+  },
+];
+
+const experiences = [
+  {
+    date: "October 2025",
+    company: "Technische Universität Dresden",
+    role: "Academic STIK-Tutor / CS Community Guide",
+    duration: "Oct 2025 – Sept 2026",
+    description:
+      "Supported students and community activities while contributing to university events, mentoring and technical guidance.",
+  },
+  {
+    date: "April 2022",
+    company: "Catapharma Chemicals Pvt. Ltd.",
+    role: "Full-Stack Software Developer",
+    duration: "Apr 2022 - Apr 2023",
+    description:
+      "Worked on full-stack software development with a focus on practical business requirements, enterprise workflows and application functionality.",
   },
 ];
 
 function App() {
   const [currentLang, setCurrentLang] = useState("de");
-  const [modalOpen, setModalOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const text = contentLibrary[currentLang];
   const [showForm, setShowForm] = useState(false);
-  // Tracks which experience tree node branch is currently active and expanded
-  const [activeExpBranch, setActiveExpBranch] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [theme, setTheme] = useState(() => localStorage.getItem("portfolio-theme") || "dark");
+  const [projectFilter, setProjectFilter] = useState("All");
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [copied, setCopied] = useState(false);
+  const [showTop, setShowTop] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [typedText, setTypedText] = useState("");
+  const [typingIndex, setTypingIndex] = useState(0);
+  const text = contentLibrary[currentLang];
 
-  const projectDataList = [
-    {
-      title: "Enterprise ERP Management Platform",
-      tags: ["React.js", "TypeScript", "Node.js", "RESTful APIs"],
-      desc: "Architected modular enterprise ERP components and interactive dashboards for real-time industrial tracking. Integrated complex backend systems and utilized Postman automation for comprehensive API testing and strict endpoint validation rules.",
-    },
-    {
-      title: "Metro Transit & Ticket Management System",
-      tags: ["Java", "SQL", "Relational Databases", "OOP"],
-      desc: "Engineered a secure ticket booking desktop application using Core Java, featuring structural transaction validation filters. Designed optimized relational database schemas and executed structured SQL query streams managed via DBeaver for data integrity.",
-    },
-    {
-      title: "Digital Beauty Parlour Platform",
-      tags: ["PHP", "MySQL", "Web Development", "Render Hosting"],
-      desc: "Built a production-grade, highly responsive appointment booking web ecosystem equipped with automated scheduling conflict detection checks. Implemented secure relational database schemas natively in MySQL and deployed the app end-to-end on Render cloud infrastructure.",
-    },
-  ];
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
 
-  // 3. Automated Scroll Detection Algorithm
   useEffect(() => {
     const handleScroll = () => {
-      const sections = [
-        "home",
-        "about",
-        "projects",
-        "experience",
-        "education",
-        "activities",
-      ];
-      const scrollPosition = window.scrollY + 160;
-
-      for (const section of sections) {
+      const sections = ["home", "about", "projects", "experience", "education"];
+      const scrollPosition = window.scrollY + 180;
+      let found = "home";
+      sections.forEach((section) => {
         const el = document.getElementById(section);
-        if (
-          el &&
-          scrollPosition >= el.offsetTop &&
-          scrollPosition < el.offsetTop + el.offsetHeight
-        ) {
-          setActiveSection(section);
-          break;
-        }
-      }
+        if (el && scrollPosition >= el.offsetTop) found = section;
+      });
+      setActiveSection(found);
+      setShowTop(window.scrollY > 550);
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      setScrollProgress((window.scrollY / maxScroll) * 100);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    const phrases = [
+      "I build clean digital experiences.",
+      "I turn ideas into software.",
+      "I solve problems with code.",
+    ];
+    const phrase = phrases[typingIndex % phrases.length];
+    let index = 0;
+    setTypedText("");
+    const timer = setInterval(() => {
+      index += 1;
+      setTypedText(phrase.slice(0, index));
+      if (index >= phrase.length) {
+        clearInterval(timer);
+        setTimeout(() => setTypingIndex((value) => value + 1), 1200);
+      }
+    }, 55);
+    return () => clearInterval(timer);
+  }, [typingIndex]);
+
+  useEffect(() => {
+    document.body.style.overflow = showForm || mobileMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [showForm, mobileMenuOpen]);
+
+  const filteredProjects = useMemo(() => {
+    if (projectFilter === "All") return projects;
+    return projects.filter((project) => project.category === projectFilter);
+  }, [projectFilter]);
+
+  const scrollTo = (id) => {
+    setMobileMenuOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("kavitajadhav0130@gmail.com");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = "mailto:kavitajadhav0130@gmail.com";
+    }
+  };
+
+  const navItems = [
+    ["home", text.navHome],
+    ["about", text.navAbout],
+    ["projects", text.navProjects],
+    ["experience", text.navExp],
+    ["education", text.navEdu],
+  ];
+
   return (
     <div className="portfolio-wrapper">
-      {/* SECTION I: TOP BAR HEADER NAVIGATION LINK BAR */}
+      <div className="ambient ambient-one" />
+      <div className="ambient ambient-two" />
+      <div className="scroll-progress" style={{ width: `${Math.min(100, scrollProgress)}%` }} />
+
       <header className="navbar">
-        <div className="logo">
-          <span className="logo-r">KJ🌟</span>
+        <button className="logo" onClick={() => scrollTo("home")} aria-label="Go home">
+          <span className="logo-r">KJ</span>
           <span className="logo-name">Kavita Jadhav</span>
-        </div>
-        <nav className="nav-links">
-          <a href="#home" className={activeSection === "home" ? "active" : ""}>
-            {text.navHome}
-          </a>
-          <a
-            href="#about"
-            className={activeSection === "about" ? "active" : ""}
-          >
-            {text.navAbout}
-          </a>
-          <a
-            href="#projects"
-            className={activeSection === "projects" ? "active" : ""}
-          >
-            {text.navProjects}
-          </a>
+        </button>
 
-          <a
-            href="#experience"
-            className={activeSection === "experience" ? "active" : ""}
-          >
-            {text.navExp}
-          </a>
-          <a
-            href="#education"
-            className={activeSection === "education" ? "active" : ""}
-          >
-            {text.navEdu}
-          </a>
-          {/* <a
-            href="#activities"
-            className={activeSection === "activities" ? "active" : ""}
-          >
-            {text.navSuccess}
-          </a> */}
-
-          <button
-            className="flag-btn"
-            onClick={() => setCurrentLang(currentLang === "de" ? "en" : "de")}
-          >
+        <nav className={`nav-links ${mobileMenuOpen ? "mobile-open" : ""}`}>
+          {navItems.map(([id, label]) => (
+            <button key={id} onClick={() => scrollTo(id)} className={activeSection === id ? "active" : ""}>
+              {label}
+            </button>
+          ))}
+          <button className="flag-btn" onClick={() => setCurrentLang((lang) => (lang === "de" ? "en" : "de"))}>
             {currentLang === "de" ? "🇺🇸 EN" : "🇩🇪 DE"}
           </button>
-
-          <button className="contact-btn" onClick={() => setShowForm(true)}>
+          <button
+            className="theme-toggle"
+            onClick={() => setTheme((value) => (value === "dark" ? "light" : "dark"))}
+            aria-label={theme === "dark" ? text.themeLight : text.themeDark}
+            title={theme === "dark" ? text.themeLight : text.themeDark}
+          >
+            {theme === "dark" ? <FaSun /> : <FaMoon />}
+          </button>
+          <button className="contact-btn" onClick={() => { setShowForm(true); setMobileMenuOpen(false); }}>
             {text.ctaContact}
           </button>
         </nav>
+
+        <button className="mobile-menu-btn" onClick={() => setMobileMenuOpen((open) => !open)} aria-label="Toggle navigation">
+          {mobileMenuOpen ? <FaTimes /> : <FaBars />}
+        </button>
       </header>
 
-      {/* SECTION II: HOME MAIN HERO CORE SPLIT GRID VIEW */}
-      <section id="home" className="light-theme hero-section">
-        <div className="hero-image-container">
-          <img
-            src={kavitaImage}
-            className="hero-image-container"
-            alt="Profile"
-          />
+      <main>
+        <section id="home" className="light-theme hero-section">
+          <div className="hero-image-container">
+            <div className="hero-image-glow" />
+            <img src={kavitaImage} alt="Kavita Jadhav" />
+            <span className="floating-chip chip-one">React.js</span>
+            <span className="floating-chip chip-two">Java</span>
+            <span className="floating-chip chip-three">SQL</span>
+          </div>
 
-          {/* <img src="./Users/kavitajadhav/my-portfolio/src/assets/kavita.jpg" alt="Profile" /> */}
-        </div>
-        <div className="hero-text-container">
-          <h1>{text.heroHeading}</h1>
-          <p className="bio-paragraph">{text.heroBio}</p>
-          <div className="action-row">
-            <a
-              href="/Kavita_CV_ATS.pdf"
-              download="Kavita_CV_ATS.pdf"
-              className="filled-btn"
-            >
-              DOWNLOAD CV
-            </a>
+          <div className="hero-text-container">
+            <div className="availability"><span /> {text.available}</div>
+            <p className="hero-kicker">{text.heroKicker}</p>
+            <h1>{text.heroHeading}</h1>
+            <p className="bio-paragraph">{text.heroBio}</p>
+            <div className="typing-line"><span className="typing-dot" /> {typedText}<span className="cursor">|</span></div>
 
-            {showForm && (
-              <div className="form-overlay" onClick={() => setShowForm(false)}>
-                <form
-                  action="https://formspree.io/f/mdeneezk"
-                  method="POST"
-                  className="popup-contact-form"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <button
-                    type="button"
-                    className="close-popup-btn"
-                    onClick={() => setShowForm(false)}
-                  >
-                    &times;
-                  </button>
+            <div className="action-row">
+              <a href={myCv} download="Jadhav_CV_EN.pdf" className="filled-btn">
+                {currentLang === "de" ? "CV HERUNTERLADEN" : "DOWNLOAD CV"}
+                <FaArrowDown />
+              </a>
+              <button className="outline-btn" onClick={() => scrollTo("projects")}>
+                {text.viewProjects} <FaExternalLinkAlt />
+              </button>
+            </div>
 
-                  <h3>Get In Touch</h3>
+            <div className="social-icons">
+              <a href="https://github.com/kavitajadhav0130-max" target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub /></a>
+              <a href="https://www.linkedin.com/in/kavita-jadhav-dev" target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedin /></a>
+              <a href="mailto:kavitajadhav0130@gmail.com" aria-label="Email"><FaEnvelope /></a>
+              <button onClick={copyEmail} aria-label={text.copyEmail} title={text.copyEmail}>{copied ? "✓" : <FaCopy />}</button>
+            </div>
+          </div>
+        </section>
 
-                  <div className="form-group">
-                    <input
-                      type="text"
-                      name="name"
-                      placeholder="Name"
-                      required
-                    />
+        <section id="about" className="dark-theme about-section">
+          <div className="section-eyebrow">01 / ABOUT</div>
+          <div className="about-grid">
+            <div className="about-text">
+              <h2>{text.aboutHeading}</h2>
+              <div className="vision-title">{text.aboutVision}</div>
+              <p>{text.aboutPara1}</p>
+              <p>{text.aboutPara2}</p>
+
+              <h3 className="skills-title">🛠 {text.skillsHeader}</h3>
+              <div className="skill-category-grid">
+                {Object.entries(skillGroups).map(([group, skills]) => (
+                  <div className="skill-category" key={group}>
+                    <span className="category-label">{group}</span>
+                    <div className="skills-pill-box">
+                      {skills.map((skill) => <span className="skill-pill" key={skill}><i />{skill}</span>)}
+                    </div>
                   </div>
-
-                  <div className="form-group">
-                    <input
-                      type="email"
-                      name="email"
-                      placeholder="Email"
-                      required
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <textarea
-                      name="message"
-                      placeholder="Message"
-                      rows="4"
-                      required
-                    ></textarea>
-                  </div>
-
-                  <button type="submit" className="submit-form-btn">
-                    Send Message
-                  </button>
-                </form>
+                ))}
               </div>
-            )}
-            <button
-              className={"filled-btn"}
-              onClick={() => setShowForm(!showForm)}
-            >
-              {showForm ? "CLOSE FORM" : "CONTACT INFO"}
-            </button>
+            </div>
+
+            <div className="glowing-frame-wrapper">
+              <div className="about-stats">
+                <div><strong>4+</strong><span>Academic Tracks</span></div>
+                <div><strong>20+</strong><span>Technologies</span></div>
+                <div><strong>3</strong><span>Featured Projects</span></div>
+              </div>
+              <div className="oval-glowing-hoop">
+                <img src={kavitaAboutMeImage} alt="Kavita Jadhav profile" />
+              </div>
+            </div>
           </div>
+        </section>
 
-          <div className="social-icons">
-            {/* <a href="#instagram">
-              <FaInstagram />
-            </a>
-            <a href="#whatsapp">
-              <FaWhatsapp />
-            </a> */}
-            <a href="https://github.com/kavitajadhav0130-max">
-              <FaGithub />
-            </a>
-            <a href="https://www.linkedin.com/in/kavita-jadhav-94b40826b?utm_source=share_via&utm_content=profile&utm_medium=member_ios">
-              <FaLinkedin />
-            </a>
-            <a href="mailto:kavitajadhav0130@gmail.com">
-              <FaEnvelope />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION III: ABOUT BIOGRAPHY GRID ROW WITH GOLD HOOP */}
-      <section id="about" className="dark-theme about-section">
-        <div className="about-grid">
-          <div className="about-text">
-            <h2>{text.aboutHeading}</h2>
-            <div className="vision-title">{text.aboutVision}</div>
-            <p>{text.aboutPara1}</p>
-            <p>{text.aboutPara2}</p>
-
-            <h3 className="skills-title">🛠 {text.skillsHeader}</h3>
-
-            <div
-              className="skills-pill-box"
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "8px",
-                marginTop: "12px",
-              }}
-            >
-              {[
-                { name: "Java", color: "#fbbf24" },
-                { name: "Python", color: "#fbbf24" },
-                { name: "JavaScript", color: "#fbbf24" },
-                { name: "React.js", color: "#38bdf8" },
-                { name: "HTML5 / CSS3", color: "#38bdf8" },
-                { name: "Node.js", color: "#34d399" },
-                { name: "RESTful APIs", color: "#34d399" },
-                { name: "MySQL", color: "#6366f1" },
-                { name: "DBeaver", color: "#6366f1" },
-                { name: "Tableau", color: "#c084fc" },
-                { name: "Power BI", color: "#c084fc" },
-                { name: "AWS Cloud", color: "#fb923c" },
-                { name: "Microsoft Azure", color: "#fb923c" },
-                { name: "Git / GitLab", color: "#a1a1aa" },
-                { name: "Deutsch-Intermediate", color: "#a1a1aa" },
-              ].map((skill, index) => (
-                <div
-                  key={index}
-                  className="skill-pill"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    padding: "6px 14px",
-                    background: "#141416",
-                    border: "1px solid #27272a",
-                    borderRadius: "9999px",
-                    fontSize: "0.75rem",
-                    color: "#e4e4e7",
-                    gap: "6px",
-                  }}
-                >
-                  {/* Dynamic inline pure SVG indicator icon marker dots matching your theme styling */}
-                  <svg
-                    width="6"
-                    height="6"
-                    viewBox="0 0 6 6"
-                    fill="none"
-                    xmlns="http://w3.org"
-                  >
-                    <circle cx="3" cy="3" r="3" fill={skill.color} />
-                  </svg>
-                  <span>{skill.name}</span>
-                </div>
+        <div className="marquee-wrapper-row" aria-label="Technical skills">
+          <div className="marquee">
+            <div className="marquee-content">
+              {[...technicalSkills, ...technicalSkills].map((skill, i) => (
+                <div key={`${skill}-${i}`} className="skill-badge"><FaCode /><span>{skill}</span></div>
               ))}
             </div>
-            {/* <div className="skills-pill-box">
-              {technicalSkills.map((skill, index) => (
-                <div key={index} className="skill-pill">
-                  {skill}
-                </div>
+          </div>
+        </div>
+
+        <section id="projects" className="dark-theme projects-section">
+          <div className="section-heading-row">
+            <div>
+              <div className="section-eyebrow">02 / PROJECTS</div>
+              <h2 className="section-main-heading-light">{text.projectsTitle}</h2>
+            </div>
+            <div className="project-counter">{String(filteredProjects.length).padStart(2, "0")} PROJECTS</div>
+          </div>
+
+          <div className="filter-row">
+            {["All", "Frontend", "Backend", "Database"].map((filter) => (
+              <button key={filter} className={projectFilter === filter ? "selected" : ""} onClick={() => setProjectFilter(filter)}>
+                {filter === "All" ? text.projectAll : filter === "Frontend" ? text.projectFrontend : filter === "Backend" ? text.projectBackend : text.projectDatabase}
+              </button>
+            ))}
+          </div>
+
+          <div className="projects-display-grid">
+            <AnimatePresence mode="popLayout">
+              {filteredProjects.map((project) => (
+                <motion.article
+                  layout
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.3 }}
+                  key={project.title}
+                  className={`project-display-card ${project.accent}`}
+                >
+                  <div className="project-number">{project.number}</div>
+                  <div className="project-icon"><FaCode /></div>
+                  <div className="card-top-content">
+                    <span className="project-category">{project.category}</span>
+                    <h3>{project.title}</h3>
+                    <div className="tag-row">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                    <p>{project.desc}</p>
+                  </div>
+                  <button className="project-details-btn" onClick={() => setSelectedProject(project)}>
+                    {text.details} <FaArrowDown />
+                  </button>
+                </motion.article>
               ))}
-            </div> */}
+            </AnimatePresence>
           </div>
+        </section>
 
-          <div className="glowing-frame-wrapper">
-            <div className="oval-glowing-hoop">
-              <img src={kavitaAboutMeImage} alt="Showcase" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION IV: CONTINUOUS AUTOMATED INFINITE MARQUEE LOOP BADGE TAPE */}
-
-      <div className="marquee-wrapper-row">
-        <div className="marquee">
-          <div className="marquee-content">
-            {[...technicalSkills, ...technicalSkills, ...technicalSkills].map(
-              (skill, i) => (
-                <div key={i} className="skill-badge">
-                  <FaCode className="skill-icon" />
-                  <span>{skill}</span>
+        <section id="experience" className="dark-theme experience-section">
+          <div className="section-eyebrow">03 / EXPERIENCE</div>
+          <h2 className="section-main-heading-light">{text.experienceMore}</h2>
+          <div className="experience-timeline">
+            {experiences.map((item, index) => (
+              <motion.article
+                initial={{ opacity: 0, x: index % 2 === 0 ? -25 : 25 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5 }}
+                className="timeline-item"
+                key={item.company}
+              >
+                <div className="timeline-date">{item.date}</div>
+                <div className="timeline-dot"><FaBriefcase /></div>
+                <div className="timeline-card-wrapper">
+                  <span className="duration-stamp">{item.duration}</span>
+                  <h3>{item.company}</h3>
+                  <h4>{item.role}</h4>
+                  <p>{item.description}</p>
                 </div>
-              ),
-            )}
+              </motion.article>
+            ))}
           </div>
-        </div>
-      </div>
+        </section>
 
-      {/* 5. SELECTED PROJECTS HUB */}
+        <section id="education" className="dark-theme education-section">
+          <div className="section-eyebrow">04 / EDUCATION</div>
+          <h2 className="section-main-heading-light">{text.educationMore}</h2>
+          <div className="education-cards-grid">
+            {educationEntries.map((item) => (
+              <motion.article whileHover={{ y: -7 }} key={item.institution} className={`edu-card ${item.accentClass}`}>
+                {item.isNew && <span className="new-badge"><span className="new-dot" />NEW</span>}
+                <div className="edu-top"><div className="edu-logo-circle">{item.logoText}</div><FaGraduationCap /></div>
+                <h3>{item.degree}</h3>
+                <h4><a href={item.universityUrl} target="_blank" rel="noopener noreferrer">{item.institution} <FaExternalLinkAlt /></a></h4>
+                <p className="duration-stamp">{item.duration}</p>
+                <p className="note-status-highlight">{item.status}</p>
+                <p className="edu-details">{item.details}</p>
+              </motion.article>
+            ))}
+          </div>
+        </section>
+      </main>
 
-      <section
-        id="projects"
-        className="max-w-6xl mx-auto px-6 py-20 border-t border-zinc-900/60"
-      >
-        <div className="text-left space-y-2 mb-10">
-          <h2 className="section-main-heading-light">{text.projectsTitle}</h2>
-        </div>
+      <footer className="site-footer">
+        <div><span className="logo-r">KJ</span> © {new Date().getFullYear()} Kavita Jadhav</div>
+        <button onClick={() => scrollTo("home")}>{text.backTop} <FaArrowUp /></button>
+      </footer>
 
-        <div
-          className="projects-display-grid"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-            gap: "20px",
-          }}
-        >
-          {projectDataList.map((project, index) => (
-            <div
-              key={index}
-              className="project-display-card"
-              style={{
-                padding: "24px",
-                background: "#141416",
-                border: "1px solid #27272a",
-                borderRadius: "12px",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-                transition: "border-color 0.2s ease",
-              }}
+      <AnimatePresence>
+        {showTop && (
+          <motion.button initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} className="back-to-top" onClick={() => scrollTo("home")} aria-label={text.backTop}>
+            <FaArrowUp />
+          </motion.button>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {showForm && (
+          <motion.div className="form-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setShowForm(false)}>
+            <motion.form
+              action="https://formspree.io/f/mdeneezk"
+              method="POST"
+              className="popup-contact-form"
+              initial={{ y: 25, scale: 0.96 }}
+              animate={{ y: 0, scale: 1 }}
+              exit={{ y: 20, scale: 0.96 }}
+              onClick={(e) => e.stopPropagation()}
             >
-              <div className="card-top-content">
-                <h3
-                  style={{
-                    fontSize: "1.05rem",
-                    fontWeight: "bold",
-                    color: "#ffffff",
-                    letterSpacing: "-0.025em",
-                  }}
-                >
-                  {project.title}
-                </h3>
-                <div
-                  className="tag-row"
-                  style={{
-                    display: "flex",
-                    flexWrap: "wrap",
-                    gap: "6px",
-                    marginTop: "8px",
-                  }}
-                >
-                  {project.tags.map((tag, tIdx) => (
-                    <span
-                      key={tIdx}
-                      style={{
-                        fontSize: "10px",
-                        fontFamily: "monospace",
-                        padding: "3px 8px",
-                        background: "#0a0a0c",
-                        border: "1px solid #1f1f23",
-                        borderRadius: "4px",
-                        color: "#fbbf24",
-                      }}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <p
-                  style={{
-                    fontSize: "12px",
-                    color: "#a1a1aa",
-                    marginTop: "12px",
-                    lineHeight: "1.6",
-                    fontWeight: "300",
-                  }}
-                >
-                  {project.desc}
-                </p>
-              </div>
+              <button type="button" className="close-popup-btn" onClick={() => setShowForm(false)} aria-label="Close"><FaTimes /></button>
+              <span className="form-kicker">CONTACT / 05</span>
+              <h3>{text.modalHeading}</h3>
+              <p>Have a project, opportunity or question? Send me a message.</p>
+              <input type="text" name="name" placeholder={text.formName} required />
+              <input type="email" name="email" placeholder={text.formEmail} required />
+              <textarea name="message" placeholder={text.formMsg} rows="5" required />
+              <button type="submit" className="submit-form-btn">{text.formSend} <FaArrowDown /></button>
+            </motion.form>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-              {/* <div className="card-bottom-link" style={{ marginTop: '20px', paddingTop: '12px', borderTop: '1px solid #1f1f23' }}>
-                <a href="#" style={{ fontSize: '11px', fontFamily: 'monospace', color: '#fbbf24', display: 'inline-flex', alignItems: 'center', gap: '4px', textDecoration: 'none' }}>
-                  View Workspace ↗️
-                </a>
-              </div> */}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* WORK EXPERIENCE TIMELINE MODULE */}
-
-      <section
-        id="experience"
-        className="max-w-6xl mx-auto px-6 py-20 border-t border-zinc-900/60 experience-section"
-      >
-        <div className="text-left space-y-2 mb-10">
-          <h2 className="section-main-heading-light">{text.expWatermark}</h2>
-        </div>
-
-        <div className="experience-timeline">
-          <div className="timeline-track">
-            <div className="timeline-node-item">
-              <div className="node-marker-hub">
-                <div className="node-icon-circle-empty"></div>
-                <span className="node-date-indicator">October 2025</span>
-              </div>
-
-              <div className="timeline-card-wrapper">
-                <h3>Technische Universität Dresden</h3>
-                <h4 className="role-subtext">
-                  Academic STIK-Tutor / CS Community Guide
-                </h4>
-                <p className="duration-stamp">Oct 2025 – Sept 2026</p>
-              </div>
-            </div>
-          </div>
-          <div className="timeline-track">
-            <div className="timeline-node-item">
-              <div className="node-marker-hub">
-                <div className="node-icon-circle-empty"></div>
-                <span className="node-date-indicator">April 2022</span>
-              </div>
-
-              <div className="timeline-card-wrapper">
-                <h3>Catapharma Chemicals Pvt. Ltd.</h3>
-                <h4 className="role-subtext">Full-Stack Software Developer</h4>
-                <p className="duration-stamp">Apr 2022 - Apr 2023</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* EDUCATION SECTION */}
-
-      <section id="education" className="dark-theme watermark-container">
-        <div className="watermark-text">{text.eduWatermark}</div>
-        <div className="education-cards-grid">
-          {educationEntries.map((item, index) => (
-            <div key={index} className={`edu-card ${item.accentClass}`}>
-              {item.isNew && (
-                <span className="new-badge">
-                  <span className="new-dot"></span>NEW
-                </span>
-              )}
-              <div className="edu-logo-circle">
-                <FaGraduationCap style={{ color: "#000" }} />
-              </div>
-              <h3>{item.degree}</h3>
-              <h4>
-                <a
-                  href={item.universityUrl || "https://example-university.edu"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:underline text-blue-200 cursor-pointer"
-                >
-                  {item.institution}
-                </a>
-              </h4>
-
-              {/* <h4>{item.institution}</h4> */}
-              <p className="duration-stamp">{item.duration}</p>
-              <p className="note-status-highlight">{item.status}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div className="project-modal-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelectedProject(null)}>
+            <motion.div className="project-modal" initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 25 }} onClick={(e) => e.stopPropagation()}>
+              <button className="modal-icon-btn" onClick={() => setSelectedProject(null)} aria-label="Close"><FaTimes /></button>
+              <span className="project-category">{selectedProject.category}</span>
+              <div className="modal-project-number">{selectedProject.number}</div>
+              <h3>{selectedProject.title}</h3>
+              <p>{selectedProject.desc}</p>
+              <div className="modal-tags">{selectedProject.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+              <button className="filled-btn" onClick={() => setSelectedProject(null)}>Close</button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
+
 export default App;
